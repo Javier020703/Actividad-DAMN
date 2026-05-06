@@ -1,0 +1,4 @@
+<resources>
+    <item name="layoutLogin" type="id"/>
+    <item name="btnGoogleLogin" type="id"/>
+</resources>

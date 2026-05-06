@@ -1,0 +1,65 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layoutInicio"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@color/ic_launcher_background"
+    android:padding="5dp"
+    tools:context="com.example.actividad4.ui.inicio.InicioActivity">
+
+
+    <ImageView
+        android:id="@+id/imgLogoInicio"
+        android:layout_width="246dp"
+        android:layout_height="247dp"
+        android:src="@mipmap/ic_launcher_foreground"/>
+
+    <TextView
+        android:id="@+id/txtTituloInicio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/titulo"
+        android:textColor="@color/blanco"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:fontFamily="serif"
+        android:layout_marginTop="10dp"/>
+
+    <TextView
+        android:id="@+id/txtDescripcionInicio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/description1"
+        android:textAlignment="center"
+        android:textColor="@color/blanco"
+        android:textSize="20sp"
+        android:fontFamily="serif"
+        android:layout_marginTop="100dp"
+        android:gravity="center"/>
+
+    <Button
+        android:id="@+id/btnInicioIngresar"
+        android:layout_width="244dp"
+        android:layout_height="61dp"
+        android:text="@string/comienza"
+        android:textSize="24sp"
+        android:backgroundTint="@color/azul"
+        android:textColor="@color/white"
+        android:fontFamily="serif"
+        android:layout_marginTop="60dp"/>
+
+    <TextView
+        android:id="@+id/txtInicioRegistrarse"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/registrate"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:fontFamily="serif"
+        android:layout_marginTop="30dp"/>
+
+</LinearLayout>

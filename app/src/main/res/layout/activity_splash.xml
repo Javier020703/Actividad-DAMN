@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layoutSplash"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@color/ic_launcher_background"
+    android:padding="20dp"
+    tools:context="com.example.actividad4.ui.inicio.SplashActivity">
+
+    <!-- Logo de la aplicación -->
+    <ImageView
+        android:id="@+id/imgSplash"
+        android:layout_width="315dp"
+        android:layout_height="418dp"
+        android:src="@mipmap/ic_launcher_foreground"
+        android:layout_marginTop="40dp"/>
+
+    <!-- Nombre de la app -->
+    <TextView
+        android:id="@+id/txtTituloSplash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/titulo"
+        android:textColor="@color/blanco"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:fontFamily="serif"
+        android:layout_marginTop="20dp"/>
+
+    <!-- Espacio -->
+    <Space
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- Tu nombre -->
+    <TextView
+        android:id="@+id/txtAutor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/nombre"
+        android:textColor="@color/azul"
+        android:textSize="15sp"
+        android:textStyle="bold|italic"
+        android:fontFamily="serif"
+        android:layout_marginBottom="10dp"/>
+
+</LinearLayout>
