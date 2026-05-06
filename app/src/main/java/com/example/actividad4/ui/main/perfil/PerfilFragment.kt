@@ -34,7 +34,7 @@ class PerfilFragment : Fragment() {
         val tvCorreo = view.findViewById<TextView>(R.id.tv_perfil_correo)
         val btnEditar = view.findViewById<Button>(R.id.btn_editar_perfil)
 
-        // 🔹 Cargar datos del usuario
+        // Cargar datos del usuario
         lifecycleScope.launch {
             val usuario = UsuarioRepository.obtenerUsuario()
 
@@ -44,7 +44,7 @@ class PerfilFragment : Fragment() {
                 tvCorreo.text = usuario.correo ?: "Sin correo"
                 tvRol.text = usuario.rol.replaceFirstChar { it.uppercase() }
 
-                // 🔥 Cargar imagen con COIL
+                // Cargar imagen con COIL
                 if (!usuario.foto_url.isNullOrEmpty()) {
 
                     val urlConTimestamp =
@@ -56,7 +56,6 @@ class PerfilFragment : Fragment() {
                         placeholder(R.mipmap.ic_launcher_round)
                         error(R.mipmap.ic_launcher_round)
 
-                        // 🔥 IMPORTANTE para evitar caché viejo
                         memoryCachePolicy(CachePolicy.DISABLED)
                         diskCachePolicy(CachePolicy.DISABLED)
                     }
@@ -74,7 +73,7 @@ class PerfilFragment : Fragment() {
             }
         }
 
-        // 🔹 Ir a editar perfil
+        // Ir a editar perfil
         btnEditar.setOnClickListener {
             parentFragmentManager.beginTransaction()
                 .replace(R.id.contenedor, EditarPerfilFragment())

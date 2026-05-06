@@ -98,13 +98,12 @@ class LoginActivity : AppCompatActivity() {
 
                 val credential = GoogleIdTokenCredential.createFrom(result.credential.data)
 
-                // 🔐 Login en Supabase
+                // Login en Supabase
                 SupabaseClient.client.auth.signInWith(IDToken) {
                     idToken = credential.idToken
                     provider = Google
                 }
 
-                // 🔥 AQUÍ VA LA LÓGICA DE LA PROFE
                 val user = SupabaseClient.client.auth.currentUserOrNull()
 
                 if (user != null) {

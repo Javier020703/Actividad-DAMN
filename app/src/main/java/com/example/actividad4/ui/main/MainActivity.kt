@@ -33,7 +33,7 @@ class MainActivity : AppCompatActivity() {
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         val navigationView = findViewById<NavigationView>(R.id.navigationView)
 
-        // 🔥 IMPORTANTE: configurar menú por rol
+
         configurarMenuPorRol(navigationView.menu)
 
         // abrir drawer
@@ -70,7 +70,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // 🔥 FUNCIÓN DE LA PROFE (CORREGIDA)
     private fun configurarMenuPorRol(menu: Menu) {
 
         lifecycleScope.launch {

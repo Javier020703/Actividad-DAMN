@@ -26,14 +26,14 @@ class EditarPerfilFragment : Fragment(R.layout.fragment_editar_perfil) {
     private lateinit var ivFoto: ImageView
     private lateinit var archivoTemp: File
 
-    // 📷 PERMISO
+    // PERMISO
     private val permisoCamaraLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
             if (concedido) abrirCamara()
             else Toast.makeText(requireContext(), "Permiso de cámara requerido", Toast.LENGTH_SHORT).show()
         }
 
-    // 📷 CÁMARA
+    // CÁMARA
     private val camaraLauncher =
         registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
             if (ok) {
@@ -44,7 +44,7 @@ class EditarPerfilFragment : Fragment(R.layout.fragment_editar_perfil) {
             }
         }
 
-    // 🖼 GALERÍA
+    // GALERÍA
     private val galeriaLauncher =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             uri?.let {
@@ -68,7 +68,7 @@ class EditarPerfilFragment : Fragment(R.layout.fragment_editar_perfil) {
         ivFoto = view.findViewById(R.id.iv_editar_foto)
         val btnFoto = view.findViewById<ImageView>(R.id.iv_camara_icon)
 
-        // 🔹 Cargar datos actuales
+        // Cargar datos actuales
         lifecycleScope.launch {
             val user = UsuarioRepository.obtenerUsuario()
 
@@ -85,12 +85,12 @@ class EditarPerfilFragment : Fragment(R.layout.fragment_editar_perfil) {
             }
         }
 
-        // 📷 Click foto
+        // Click foto
         btnFoto.setOnClickListener {
             mostrarOpcionesFoto()
         }
 
-        // 💾 Guardar
+        // Guardar
         btnGuardar.setOnClickListener {
 
             val nombres = etNombres.text.toString().trim()
@@ -112,13 +112,13 @@ class EditarPerfilFragment : Fragment(R.layout.fragment_editar_perfil) {
             lifecycleScope.launch {
                 try {
 
-                    // 📤 subir foto
+                    // subir foto
                     var fotoUrl: String? = null
                     uriFotoSeleccionada?.let {
                         fotoUrl = UsuarioRepository.subirFotoPerfil(requireContext(), it)
                     }
 
-                    // 💾 actualizar perfil
+                    // actualizar perfil
                     UsuarioRepository.actualizarPerfil(
                         nombres,
                         apellidos,
@@ -126,7 +126,7 @@ class EditarPerfilFragment : Fragment(R.layout.fragment_editar_perfil) {
                         fotoUrl
                     )
 
-                    // 🔐 actualizar contraseña
+                    // actualizar contraseña
                     if (pass.isNotEmpty()) {
                         SupabaseClient.client.auth.updateUser {
                             password = pass
@@ -147,7 +147,7 @@ class EditarPerfilFragment : Fragment(R.layout.fragment_editar_perfil) {
         }
     }
 
-    // 📷 OPCIONES FOTO
+    // OPCIONES FOTO
     private fun mostrarOpcionesFoto() {
         val opciones = arrayOf("Tomar foto", "Galería")
 

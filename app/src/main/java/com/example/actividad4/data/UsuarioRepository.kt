@@ -25,7 +25,7 @@ object UsuarioRepository {
         val foto_url: String? = null
     )
 
-    // 🔍 Verificar si existe usuario
+    //Verificar si existe usuario
     suspend fun existeUsuario(userId: String): Boolean {
         return try {
             val resultado = SupabaseClient.client
@@ -41,7 +41,7 @@ object UsuarioRepository {
         }
     }
 
-    // ➕ Insertar usuario
+    // Insertar usuario
     suspend fun insertarUsuario(
         id: String,
         nombres: String,
@@ -60,7 +60,7 @@ object UsuarioRepository {
             )
     }
 
-    // 👤 Obtener usuario actual
+    //Obtener usuario actual
     suspend fun obtenerUsuario(): UsuarioData? {
         val userId = SupabaseClient.client.auth.currentUserOrNull()?.id ?: return null
 
@@ -82,7 +82,7 @@ object UsuarioRepository {
         }
     }
 
-    // 🎭 Obtener rol actual
+    // Obtener rol actual
     suspend fun obtenerRolActual(): String {
         return try {
             val userId = SupabaseClient.client.auth.currentUserOrNull()?.id ?: return "cliente"
@@ -101,7 +101,7 @@ object UsuarioRepository {
         }
     }
 
-    // 🔄 ACTUALIZAR PERFIL
+    // aCTUALIZAR PERFIL
     suspend fun actualizarPerfil(
         nombres: String,
         apellidos: String,
@@ -123,7 +123,7 @@ object UsuarioRepository {
             }
     }
 
-    // 📸 SUBIR FOTO (CLAVE DEL PROYECTO)
+    // SUBIR FOTO
     suspend fun subirFotoPerfil(
         contexto: Context,
         uri: Uri

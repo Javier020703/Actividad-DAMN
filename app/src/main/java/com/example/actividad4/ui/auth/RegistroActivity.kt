@@ -78,22 +78,21 @@ class RegistroActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
 
-                // 🔐 1. Registro en AUTH
+                // 1. Registro en AUTH
                 client.auth.signUpWith(Email) {
                     email = correo
                     this.password = password
 
-                    // 🔥 metadata (como hizo la profe)
                     data = buildJsonObject {
                         put("nombres", nombre)
                         put("apellidos", apellido)
                     }
                 }
 
-                // 🧠 2. Obtener ID del usuario
+                // 2. Obtener ID del usuario
                 val userId = client.auth.currentUserOrNull()?.id ?: ""
 
-                // 🔥 3. Guardar en TABLA usuarios usando Repository
+                // 3. Guardar en TABLA usuarios usando Repository
                 UsuarioRepository.insertarUsuario(
                     userId,
                     nombre,

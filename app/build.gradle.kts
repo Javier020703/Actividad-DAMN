@@ -61,7 +61,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.biometric)
 
-    // 🔥 IMÁGENES
     implementation(libs.coil) // opcional (puedes dejarlo o quitarlo)
 
 }
